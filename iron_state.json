@@ -1,0 +1,23 @@
+{
+  "position": null,
+  "trades_today": [
+    {
+      "symbol": "QQQ260626C715000.US",
+      "dir": "call",
+      "entry_price": 1.2,
+      "exit_price": 1.2,
+      "qty": 1,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "reason": "止损(正股$711.52<SL$712.07)",
+      "signal_type": "consecutive_2",
+      "trend_at_entry": "up",
+      "time": 1782484380.9752476
+    }
+  ],
+  "trade_count": 1,
+  "consecutive_losses": 0,
+  "daily_pnl": 0.0,
+  "pause_until": 0.0,
+  "current_date": "2026-06-26"
+}

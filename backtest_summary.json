@@ -1,0 +1,186 @@
+{
+  "period": "2026-05-11 ~ 2026-06-09",
+  "total_days": 15,
+  "total_trades": 132,
+  "internal_trades": 16,
+  "cumulative_pnl": 852532.0,
+  "max_drawdown": 339668.0,
+  "win_rate": 43.75,
+  "avg_win_pct": 21.81231884057971,
+  "avg_loss_pct": 16.085238095238097,
+  "profit_factor": 1.1681078568107857,
+  "expectancy": 0.4949430641821948,
+  "call_pnl": 282911.0,
+  "put_pnl": 571429.0,
+  "max_consecutive_loss": 7,
+  "best_trade": {
+    "date": "2026-05-21",
+    "pnl": 304514.0,
+    "pct": 37.79
+  },
+  "worst_trade": {
+    "date": "2026-05-21",
+    "pnl": -183234.0,
+    "pct": -13.47
+  },
+  "best_day": {
+    "date": "2026-05-22",
+    "pnl": 417464.0
+  },
+  "worst_day": {
+    "date": "2026-05-26",
+    "pnl": -339668.0
+  },
+  "daily": [
+    {
+      "date": "2026-05-11",
+      "pnl": 21432.0,
+      "cumulative": 21432.0,
+      "trades": 10,
+      "wins": 7,
+      "losses": 3,
+      "win_rate": 70.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-12",
+      "pnl": 9437.0,
+      "cumulative": 30869.0,
+      "trades": 7,
+      "wins": 5,
+      "losses": 2,
+      "win_rate": 71.4,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-13",
+      "pnl": 3298.0,
+      "cumulative": 34167.0,
+      "trades": 7,
+      "wins": 3,
+      "losses": 4,
+      "win_rate": 42.9,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-14",
+      "pnl": 3502.0,
+      "cumulative": 37669.0,
+      "trades": 10,
+      "wins": 4,
+      "losses": 6,
+      "win_rate": 40.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-15",
+      "pnl": 3502.0,
+      "cumulative": 41171.0,
+      "trades": 7,
+      "wins": 3,
+      "losses": 4,
+      "win_rate": 42.9,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-18",
+      "pnl": 7680.0,
+      "cumulative": 48851.0,
+      "trades": 12,
+      "wins": 6,
+      "losses": 6,
+      "win_rate": 50.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-19",
+      "pnl": 98625.0,
+      "cumulative": 147476.0,
+      "trades": 10,
+      "wins": 4,
+      "losses": 6,
+      "win_rate": 40.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-20",
+      "pnl": 133495.0,
+      "cumulative": 280971.0,
+      "trades": 5,
+      "wins": 3,
+      "losses": 2,
+      "win_rate": 60.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-21",
+      "pnl": 358228.0,
+      "cumulative": 639199.0,
+      "trades": 20,
+      "wins": 10,
+      "losses": 10,
+      "win_rate": 50.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-22",
+      "pnl": 417464.0,
+      "cumulative": 1056663.0,
+      "trades": 17,
+      "wins": 8,
+      "losses": 9,
+      "win_rate": 47.1,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-24",
+      "pnl": 89500.0,
+      "cumulative": 1146163.0,
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "win_rate": 100.0,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2026-05-26",
+      "pnl": -339668.0,
+      "cumulative": 806495.0,
+      "trades": 12,
+      "wins": 5,
+      "losses": 7,
+      "win_rate": 41.7,
+      "drawdown": 339668.0
+    },
+    {
+      "date": "2026-05-27",
+      "pnl": 35820.0,
+      "cumulative": 842315.0,
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "win_rate": 100.0,
+      "drawdown": 303848.0
+    },
+    {
+      "date": "2026-06-08",
+      "pnl": 11031.0,
+      "cumulative": 853346.0,
+      "trades": 6,
+      "wins": 3,
+      "losses": 3,
+      "win_rate": 50.0,
+      "drawdown": 292817.0
+    },
+    {
+      "date": "2026-06-09",
+      "pnl": -814.0,
+      "cumulative": 852532.0,
+      "trades": 7,
+      "wins": 3,
+      "losses": 4,
+      "win_rate": 42.9,
+      "drawdown": 293631.0
+    }
+  ]
+}

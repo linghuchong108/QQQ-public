@@ -1,0 +1,206 @@
+{
+  "timestamp_et": "2026-08-13T10:32:15.358910-04:00",
+  "today": "2026-08-13",
+  "top10": [
+    "NVDA",
+    "AAPL",
+    "MU",
+    "MSFT",
+    "AMZN",
+    "AMD",
+    "GOOGL",
+    "TSLA",
+    "META",
+    "GOOG"
+  ],
+  "exp_availability": {
+    "NVDA": {
+      "has_0dte": false,
+      "expiry_count": 26,
+      "nearest": "2026-08-07"
+    },
+    "AAPL": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "MU": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "MSFT": {
+      "has_0dte": false,
+      "expiry_count": 26,
+      "nearest": "2026-08-07"
+    },
+    "AMZN": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "AMD": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "GOOGL": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "TSLA": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "META": {
+      "has_0dte": false,
+      "expiry_count": 27,
+      "nearest": "2026-08-07"
+    },
+    "GOOG": {
+      "has_0dte": false,
+      "expiry_count": 20,
+      "nearest": "2026-08-07"
+    }
+  },
+  "rounds": {
+    "A": {
+      "total_elapsed_s": 21.69,
+      "per_symbol": {
+        "NVDA": {
+          "elapsed_s": 2.55,
+          "strikes": 35,
+          "contracts": 70,
+          "status": "OK"
+        },
+        "AAPL": {
+          "elapsed_s": 2.27,
+          "strikes": 37,
+          "contracts": 74,
+          "status": "OK"
+        },
+        "MU": {
+          "elapsed_s": 1.83,
+          "strikes": 28,
+          "contracts": 56,
+          "status": "OK"
+        },
+        "MSFT": {
+          "elapsed_s": 2.25,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "AMZN": {
+          "elapsed_s": 2.21,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "AMD": {
+          "elapsed_s": 2.5,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "GOOGL": {
+          "elapsed_s": 2.26,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "TSLA": {
+          "elapsed_s": 1.96,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "META": {
+          "elapsed_s": 1.93,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "GOOG": {
+          "elapsed_s": 1.94,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        }
+      },
+      "rate_errors": []
+    },
+    "B": {
+      "total_elapsed_s": 20.38,
+      "per_symbol": {
+        "NVDA": {
+          "elapsed_s": 1.92,
+          "strikes": 35,
+          "contracts": 70,
+          "status": "OK"
+        },
+        "AAPL": {
+          "elapsed_s": 1.85,
+          "strikes": 37,
+          "contracts": 74,
+          "status": "OK"
+        },
+        "MU": {
+          "elapsed_s": 1.76,
+          "strikes": 28,
+          "contracts": 56,
+          "status": "OK"
+        },
+        "MSFT": {
+          "elapsed_s": 2.08,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "AMZN": {
+          "elapsed_s": 2.12,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "AMD": {
+          "elapsed_s": 2.21,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "GOOGL": {
+          "elapsed_s": 2.12,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "TSLA": {
+          "elapsed_s": 2.14,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "META": {
+          "elapsed_s": 2.28,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        },
+        "GOOG": {
+          "elapsed_s": 1.91,
+          "strikes": 40,
+          "contracts": 80,
+          "status": "OK"
+        }
+      },
+      "rate_errors": []
+    }
+  },
+  "estimate_4x": {
+    "per_round_worst_s": 21.69,
+    "total_min": 1.4
+  }
+}

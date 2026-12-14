@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "total_trades": 2342,
+    "total_pnl": -66857.2,
+    "win_rate": 41.29,
+    "profit_factor": 0.73,
+    "expectancy": -28.55,
+    "max_drawdown": 66857.2,
+    "sharpe_ratio": -1.036,
+    "max_consecutive_losses": 11,
+    "avg_bars_held": 7.3,
+    "trading_days": 302,
+    "date_range": "2024-06-21 ~ 2026-06-18"
+  },
+  "direction": {
+    "call": {
+      "trades": 990,
+      "pnl": -30398.59,
+      "win_rate": 42.93,
+      "avg_pnl": -30.71
+    },
+    "put": {
+      "trades": 1352,
+      "pnl": -36458.62,
+      "win_rate": 40.09,
+      "avg_pnl": -26.97
+    }
+  },
+  "by_regime": {
+    "slow_trend": {
+      "trades": 855,
+      "pnl": -27012.05,
+      "win_rate": 39.53
+    },
+    "neutral": {
+      "trades": 757,
+      "pnl": -25266.69,
+      "win_rate": 42.4
+    },
+    "choppy": {
+      "trades": 698,
+      "pnl": -13646.75,
+      "win_rate": 42.26
+    },
+    "trending": {
+      "trades": 32,
+      "pnl": -931.72,
+      "win_rate": 40.62
+    }
+  },
+  "by_signal_type": {
+    "slow_trend": {
+      "trades": 855,
+      "pnl": -27012.05,
+      "win_rate": 39.53
+    },
+    "reversal": {
+      "trades": 282,
+      "pnl": -20000.33,
+      "win_rate": 38.3
+    },
+    "breakout": {
+      "trades": 1205,
+      "pnl": -19844.82,
+      "win_rate": 43.24
+    }
+  },
+  "monthly": {
+    "2024-06": {
+      "pnl": -630.78,
+      "trades": 45,
+      "win_rate": 46.67
+    },
+    "2024-07": {
+      "pnl": -4662.64,
+      "trades": 79,
+      "win_rate": 45.57
+    },
+    "2024-08": {
+      "pnl": -2443.66,
+      "trades": 96,
+      "win_rate": 36.46
+    },
+    "2024-09": {
+      "pnl": -3058.8,
+      "trades": 100,
+      "win_rate": 39.0
+    },
+    "2024-10": {
+      "pnl": -2003.35,
+      "trades": 126,
+      "win_rate": 46.03
+    },
+    "2024-11": {
+      "pnl": 260.81,
+      "trades": 67,
+      "win_rate": 32.84
+    },
+    "2024-12": {
+      "pnl": -3641.53,
+      "trades": 124,
+      "win_rate": 43.55
+    },
+    "2025-01": {
+      "pnl": 987.84,
+      "trades": 97,
+      "win_rate": 44.33
+    },
+    "2025-02": {
+      "pnl": -4962.33,
+      "trades": 79,
+      "win_rate": 40.51
+    },
+    "2025-03": {
+      "pnl": -3824.54,
+      "trades": 99,
+      "win_rate": 47.47
+    },
+    "2025-04": {
+      "pnl": -294.12,
+      "trades": 66,
+      "win_rate": 40.91
+    },
+    "2025-05": {
+      "pnl": -3614.26,
+      "trades": 98,
+      "win_rate": 43.88
+    },
+    "2025-06": {
+      "pnl": -3965.58,
+      "trades": 92,
+      "win_rate": 32.61
+    },
+    "2025-07": {
+      "pnl": -4390.79,
+      "trades": 139,
+      "win_rate": 38.85
+    },
+    "2025-08": {
+      "pnl": -6412.3,
+      "trades": 100,
+      "win_rate": 44.0
+    },
+    "2025-09": {
+      "pnl": -2061.65,
+      "trades": 103,
+      "win_rate": 43.69
+    },
+    "2025-10": {
+      "pnl": -4148.51,
+      "trades": 104,
+      "win_rate": 40.38
+    },
+    "2025-11": {
+      "pnl": 554.88,
+      "trades": 68,
+      "win_rate": 41.18
+    },
+    "2025-12": {
+      "pnl": -2976.95,
+      "trades": 161,
+      "win_rate": 44.72
+    },
+    "2026-01": {
+      "pnl": -1159.82,
+      "trades": 93,
+      "win_rate": 37.63
+    },
+    "2026-02": {
+      "pnl": 3715.31,
+      "trades": 54,
+      "win_rate": 42.59
+    },
+    "2026-03": {
+      "pnl": -10439.32,
+      "trades": 90,
+      "win_rate": 34.44
+    },
+    "2026-04": {
+      "pnl": 4330.01,
+      "trades": 113,
+      "win_rate": 41.59
+    },
+    "2026-05": {
+      "pnl": -6086.2,
+      "trades": 102,
+      "win_rate": 41.18
+    },
+    "2026-06": {
+      "pnl": -5928.92,
+      "trades": 47,
+      "win_rate": 36.17
+    }
+  },
+  "best_trade": {
+    "date": "2026-04-02",
+    "time_open": "",
+    "time_close": "",
+    "dir": "call",
+    "entry_stock": 572.575,
+    "exit_stock": 582.78,
+    "entry_opt": 4.88,
+    "exit_opt": 11.19,
+    "strike": 573.0,
+    "pnl_pct": 129.08,
+    "pnl_usd": 10086.0,
+    "bars_held": 59,
+    "reason_open": "超跌反弹(跌0.5%)",
+    "reason_close": "正股跟踪止损(回撤0.40%)",
+    "signal_type": "reversal",
+    "regime": "neutral",
+    "score": 85
+  },
+  "worst_trade": {
+    "date": "2025-08-22",
+    "time_open": "",
+    "time_close": "",
+    "dir": "put",
+    "entry_stock": 564.37,
+    "exit_stock": 569.39,
+    "entry_opt": 4.72,
+    "exit_opt": 2.7,
+    "strike": 564.0,
+    "pnl_pct": -42.91,
+    "pnl_usd": -3244.0,
+    "bars_held": 2,
+    "reason_open": "超涨回调(涨0.2%)",
+    "reason_close": "快速止损(-42.9%,2bar)",
+    "signal_type": "reversal",
+    "regime": "neutral",
+    "score": 81
+  },
+  "best_day": {
+    "date": "2026-04-02",
+    "pnl": 9364.15
+  },
+  "worst_day": {
+    "date": "2025-08-22",
+    "pnl": -3202.61
+  },
+  "signal_stats": {
+    "slow_trend": 855,
+    "reversal": 282,
+    "breakout": 1205
+  },
+  "regime_stats": {
+    "slow_trend": 855,
+    "neutral": 757,
+    "choppy": 698,
+    "trending": 32
+  }
+}

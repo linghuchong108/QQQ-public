@@ -1,0 +1,135 @@
+# Multi-Factor Analysis Configuration
+#
+# 因子权重、前20权重股、数据源、飞书、日志等完整配置
+
+# 模块开关
+enabled: true
+
+# ============================
+# 定时触发（ET 时区）
+# ============================
+triggers:
+  - session: "open"
+    time: "09:30"
+    label: "开盘分析"
+  - session: "mid_morning"
+    time: "10:30"
+    label: "盘中分析 I"
+  - session: "noon"
+    time: "12:00"
+    label: "盘中分析 II"
+  - session: "close"
+    time: "16:05"
+    label: "收盘分析"
+
+# ============================
+# 因子权重（总和归一化为1.0）
+# ============================
+weights:
+  max_pain: 0.30
+  gamma_exposure: 0.30
+  dealer_delta: 0.20
+  trend_filter: 0.20
+
+# ============================
+# 前20权重股及占比（2026-07 最新）
+# 来源：NASDAQ-100 最新权重
+# ============================
+top_20_weights:
+  NVDA: 8.01
+  AAPL: 7.26
+  MU: 4.78
+  MSFT: 4.49
+  AMZN: 4.14
+  AMD: 3.94
+  GOOGL: 3.26
+  TSLA: 3.19
+  META: 3.11
+  GOOG: 3.04
+  AVGO: 2.97
+  WMT: 2.41
+  INTC: 2.39
+  AMAT: 2.07
+  CSCO: 2.07
+  LRCX: 1.90
+  COST: 1.76
+  NFLX: 1.34
+  KLAC: 1.31
+  PLTR: 1.26
+# 合计权重: 100.0%
+
+# ============================
+# 交易规则配置（v2.0：破位规则 + 顶部/底部推测 + 仓位加码）
+# ============================
+trading_rules:
+  # 破位规则参数（相对于预期移动的偏移系数）
+  breakout:
+    long_trigger_offset: 0.30    # 做多触发位 = 现货 - 预期移动 × 0.3
+    short_trigger_offset: 0.30   # 做空触发位 = 现货 + 预期移动 × 0.3
+    long_stop_offset: 0.70       # 做多止损位 = 现货 - 预期移动 × 0.7
+    short_stop_offset: 0.70      # 做空止损位 = 现货 + 预期移动 × 0.7
+    target_offset: 0.50          # 目标位 = 现货 ± 预期移动 × 0.5
+    trigger_buffer: 0.50         # 入场与触发位之间的缓冲价差
+    pivot_distance_mult: 1.5     # 多空分界线距离保护：|gamma_flip-现货| > 预期移动×1.5 时回退 VWAP/现货
+
+  # 顶部/底部推测区间
+  top_bottom:
+    top_lower_offset: 1.20       # 顶部下限 = 现货 + 预期移动 × 1.2
+    top_upper_offset: 1.80       # 顶部上限 = 现货 + 预期移动 × 1.8
+    bottom_lower_offset: 1.80    # 底部下限 = 现货 - 预期移动 × 1.8
+    bottom_upper_offset: 1.20    # 底部上限 = 现货 - 预期移动 × 1.2
+    confirmation_threshold: 0.65  # 顶部/底部信号置信阈值
+
+  # 仓位加码条件
+  position_scaling:
+    breakout_confirmation: 2     # 突破确认后加仓张数
+    volume_multiplier: 1.5       # 放量阈值（均量的1.5倍）
+    top_reduce_pct: 0.5          # 到达顶部区间减仓比例（减50%）
+    bottom_add_pct: 0.5          # 到达底部区间加仓比例（加50%）
+
+# ============================
+# 数据源配置
+# ============================
+data_source:
+  provider: "longbridge"    # longbridge | polygon | mock
+  timeout_seconds: 30
+  rate_limit: 60            # 每分钟请求上限
+  retries: 3                # 失败重试次数
+
+# ============================
+# 分析结果存储
+# ============================
+results_dir: "data/analysis_results"
+
+# ============================
+# 飞书推送配置
+# ============================
+feishu:
+  enabled: true
+  open_id: "ou_...."
+  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/xxx"
+  card_template: "multi_factor_analysis"
+  # 也可使用 FeishuSender 方式（复用已有 .env 凭据）
+  sender_mode: "feishu_sender"
+
+# ============================
+# 节假日列表（格式: YYYY-MM-DD）
+# ============================
+holidays:
+  - "2026-01-01"  # New Year
+  - "2026-01-19"  # MLK Day
+  - "2026-02-16"  # Presidents Day
+  - "2026-04-03"  # Good Friday
+  - "2026-05-25"  # Memorial Day
+  - "2026-07-03"  # Independence Day (observed)
+  - "2026-09-07"  # Labor Day
+  - "2026-11-26"  # Thanksgiving
+  - "2026-12-25"  # Christmas
+
+# ============================
+# 日志配置
+# ============================
+logging:
+  level: "INFO"
+  file: "logs/multi_factor_analysis.log"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

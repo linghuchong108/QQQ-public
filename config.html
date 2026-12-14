@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ 系统配置管理</title>
+<style>
+:root {
+  --bg: #0d1117; --bg2: #161b22; --bg3: #21262d; --border: #30363d;
+  --text: #e6edf3; --text2: #8b949e; --text3: #6e7681;
+  --accent: #58a6ff; --green: #3fb950; --red: #f85149; --orange: #d29922;
+  --yellow: #e3b341; --dim: rgba(88,166,255,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+/* Sidebar */
+.sidebar { width: 220px; min-width: 220px; background: var(--bg2); border-right: 1px solid var(--border); overflow-y: auto; padding: 16px 0; }
+.sidebar h2 { font-size: 15px; padding: 0 16px 12px; color: var(--accent); border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.sidebar .nav-item { padding: 8px 16px; cursor: pointer; font-size: 13px; color: var(--text2); transition: all 0.15s; border-left: 3px solid transparent; }
+.sidebar .nav-item:hover { background: var(--bg3); color: var(--text); }
+.sidebar .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--dim); }
+/* Main */
+.main { flex: 1; overflow-y: auto; padding: 24px 32px; }
+.main h1 { font-size: 20px; margin-bottom: 4px; }
+.main .subtitle { color: var(--text2); font-size: 12px; margin-bottom: 20px; }
+/* Card */
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; }
+.card-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.card-header .toggle { color: var(--text3); transition: transform 0.2s; }
+.card-header .toggle.collapsed { transform: rotate(-90deg); }
+.card-body { padding: 16px; }
+.card-body.collapsed { display: none; }
+/* Param row */
+.param-row { display: flex; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 16px; }
+.param-row:last-child { border-bottom: none; }
+.param-label { width: 200px; min-width: 200px; }
+.param-label .name { font-size: 13px; font-weight: 500; }
+.param-label .desc { font-size: 11px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.param-label .key { font-size: 10px; color: var(--text3); font-family: monospace; margin-top: 2px; opacity: 0.6; }
+.param-input { flex: 1; max-width: 320px; }
+.param-input input[type="text"], .param-input input[type="number"], .param-input input[type="time"] {
+  width: 100%; padding: 6px 10px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text); font-size: 13px; outline: none; transition: border 0.2s;
+}
+.param-input input:focus { border-color: var(--accent); }
+.param-input input.error { border-color: var(--red); }
+.param-input input.modified { border-color: var(--yellow); }
+.param-input .range-hint { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.param-input .error-msg { font-size: 11px; color: var(--red); margin-top: 3px; }
+/* Toggle switch */
+.toggle-switch { position: relative; width: 44px; height: 24px; display: inline-block; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; transition: 0.2s; }
+.toggle-slider:before { content: ''; position: absolute; height: 18px; width: 18px; left: 2px; bottom: 2px; background: var(--text2); border-radius: 50%; transition: 0.2s; }
+.toggle-switch input:checked + .toggle-slider { background: var(--accent); border-color: var(--accent); }
+.toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); background: white; }
+.toggle-label { font-size: 12px; color: var(--text2); margin-left: 8px; vertical-align: middle; }
+/* Readonly */
+.param-input input[readonly] { opacity: 0.5; cursor: not-allowed; }
+/* Restart badge */
+.restart-badge { font-size: 10px; color: var(--orange); margin-left: 6px; }
+/* Bottom bar */
+.bottom-bar { position: fixed; bottom: 0; left: 220px; right: 0; background: var(--bg2); border-top: 1px solid var(--border); padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+.bottom-bar .status { font-size: 12px; color: var(--text2); }
+.bottom-bar .actions { display: flex; gap: 8px; }
+.btn { padding: 6px 16px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; font-size: 12px; background: var(--bg3); color: var(--text); transition: all 0.15s; }
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { opacity: 0.85; }
+.btn-danger { color: var(--red); border-color: var(--red); }
+.btn-danger:hover { background: rgba(248,81,73,0.1); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Modal */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; width: 500px; max-height: 80vh; overflow-y: auto; }
+.modal-header { padding: 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.modal-body { padding: 16px; max-height: 50vh; overflow-y: auto; }
+.modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.diff-item { padding: 4px 0; font-size: 13px; font-family: monospace; }
+.diff-key { color: var(--accent); }
+.diff-old { color: var(--red); text-decoration: line-through; }
+.diff-new { color: var(--green); }
+.diff-arrow { color: var(--text3); margin: 0 6px; }
+.restart-list { margin-top: 12px; padding: 8px 12px; background: rgba(210,153,34,0.1); border-radius: 4px; font-size: 12px; color: var(--orange); }
+/* Toast */
+.toast { position: fixed; top: 20px; right: 20px; padding: 10px 20px; border-radius: 6px; font-size: 13px; z-index: 200; display: none; }
+.toast.show { display: block; animation: fadeIn 0.2s; }
+.toast.success { background: var(--green); color: white; }
+.toast.error { background: var(--red); color: white; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 16px; }
+  .bottom-bar { left: 0; }
+  .param-row { flex-direction: column; }
+  .param-label { width: 100%; min-width: auto; }
+  .param-input { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>⚙️ 配置管理</h2>
+  <div id="navList"></div>
+</div>
+
+<div class="main" id="mainContent">
+  <h1>系统配置管理</h1>
+  <div class="subtitle" id="subtitle">加载中...</div>
+  <div id="configCards"></div>
+  <div style="height:60px"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="status" id="statusBar">就绪</div>
+  <div class="actions">
+    <button class="btn btn-danger" onclick="resetAll()">🔄 全部重置</button>
+    <button class="btn" onclick="showHistory()">📋 历史版本</button>
+    <button class="btn btn-primary" id="saveBtn" onclick="saveConfig()" disabled>💾 保存</button>
+  </div>
+</div>
+
+<!-- Diff Modal -->
+<div class="modal-overlay" id="diffModal">
+  <div class="modal">
+    <div class="modal-header">📝 确认修改</div>
+    <div class="modal-body" id="diffBody"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('diffModal')">取消</button>
+      <button class="btn btn-primary" onclick="confirmSave()">确认保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal">
+    <div class="modal-header">📋 历史版本</div>
+    <div class="modal-body" id="historyBody">加载中...</div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('historyModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+let schema = {}, groups = {}, config = {}, originalConfig = {};
+let modified = {};  // full_key -> newValue
+
+// 从URL读取token
+const _token = new URLSearchParams(window.location.search).get('token') || '';
+function apiUrl(path) {
+  return _token ? path + (path.includes('?') ? '&' : '?') + 'token=' + _token : path;
+}
+
+// ===== Load =====
+async function init() {
+  try {
+    const [schemaRes, configRes] = await Promise.all([
+      fetch(apiUrl('/api/config/schema')).then(r => r.json()),
+      fetch(apiUrl('/api/config')).then(r => r.json())
+    ]);
+    if (schemaRes.error) throw new Error(schemaRes.error);
+    schema = schemaRes.schema || {};
+    groups = schemaRes.groups || {};
+    config = configRes;
+    originalConfig = JSON.parse(JSON.stringify(config));
+    renderNav();
+    renderCards();
+    updateSubtitle();
+  } catch (e) {
+    document.getElementById('subtitle').textContent = '加载失败: ' + e.message;
+    document.getElementById('subtitle').style.color = 'var(--red)';
+  }
+}
+
+function renderNav() {
+  const nav = document.getElementById('navList');
+  let html = '';
+  for (const [gKey, gInfo] of Object.entries(groups)) {
+    html += `<div class="nav-item" data-group="${gKey}" onclick="scrollToGroup('${gKey}')">${gInfo.label}</div>`;
+  }
+  nav.innerHTML = html;
+}
+
+function scrollToGroup(gKey) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-group="${gKey}"]`)?.classList.add('active');
+  const el = document.getElementById('group_' + gKey);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderCards() {
+  const container = document.getElementById('configCards');
+  let html = '';
+  for (const [gKey, gInfo] of Object.entries(groups)) {
+    html += `<div id="group_${gKey}" class="card">`;
+    html += `<div class="card-header" onclick="toggleCard(this)"><span>${gInfo.label}</span><span class="toggle">▼</span></div>`;
+    html += `<div class="card-body">`;
+    for (const fullKey of gInfo.keys) {
+      const meta = findMeta(fullKey);
+      if (!meta) continue;
+      html += renderParam(fullKey, meta);
+    }
+    html += `</div></div>`;
+  }
+  container.innerHTML = html;
+  // Restore scroll spy
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const gKey = e.target.id.replace('group_', '');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.querySelector(`.nav-item[data-group="${gKey}"]`)?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.card[id^="group_"]').forEach(el => observer.observe(el));
+}
+
+function findMeta(fullKey) {
+  const parts = fullKey.split('.');
+  if (parts.length === 2) {
+    const g = schema[parts[0]];
+    if (g) return g.fields.find(f => f.key === parts[1]);
+  } else if (parts.length === 3) {
+    const gKey = parts[0];
+    const subKey = parts[1] + '.' + parts[2];
+    const g = schema[gKey];
+    if (g) return g.fields.find(f => f.key === subKey);
+  }
+  // Fallback: search all
+  for (const g of Object.values(schema)) {
+    const f = g.fields.find(f => f.full_key === fullKey);
+    if (f) return f;
+  }
+  return null;
+}
+
+function getNestedValue(obj, key) {
+  return key.split('.').reduce((o, k) => o && o[k] !== undefined ? o[k] : undefined, obj);
+}
+
+function renderParam(fullKey, meta) {
+  const val = modified[fullKey] !== undefined ? modified[fullKey] : getNestedValue(config, fullKey);
+  const isModified = modified[fullKey] !== undefined;
+  const restartTag = meta.restart ? '<span class="restart-badge">⚠️ 需重启</span>' : '';
+  const readonly = meta.readonly ? 'readonly' : '';
+
+  let inputHtml = '';
+  if (meta.type === 'bool') {
+    const checked = val ? 'checked' : '';
+    const escKey = fullKey.replace(/'/g, "\\'");
+    inputHtml = `
+      <label class="toggle-switch">
+        <input type="checkbox" ${checked} ${readonly} id="input_${fullKey.replace(/\./g,'_')}" onchange="setVal('${escKey}', this.checked)">
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="toggle-label" id="tlabel_${fullKey.replace(/\./g,'_')}">${val ? '启用' : '禁用'}</span>`;
+  } else if (meta.type === 'time') {
+    const modClass = isModified ? 'modified' : '';
+    inputHtml = `<input type="time" value="${val || ''}" class="${modClass}" ${readonly}
+      onchange="setVal('${fullKey}', this.value)" placeholder="HH:MM">`;
+  } else {
+    const modClass = isModified ? 'modified' : '';
+    const step = meta.type === 'float' ? 'step="any"' : '';
+    const placeholder = val !== undefined ? val : '';
+    const rangeHint = (meta.min !== undefined || meta.max !== undefined)
+      ? `<div class="range-hint">${meta.min !== undefined ? meta.min : ''} ~ ${meta.max !== undefined ? meta.max : ''}</div>`
+      : '';
+    inputHtml = `
+      <input type="number" value="${val}" placeholder="${meta.min||''} ~ ${meta.max||''}"
+        class="${modClass}" ${step} ${readonly}
+        oninput="setVal('${fullKey}', this.value)" id="input_${fullKey.replace(/\./g,'_')}">
+      ${rangeHint}
+      <div class="error-msg" id="err_${fullKey.replace(/\./g,'_')}"></div>`;
+  }
+
+  return `
+    <div class="param-row">
+      <div class="param-label">
+        <div class="name">${meta.label}${restartTag}</div>
+        <div class="desc">${meta.desc || ''}</div>
+        <div class="key">${fullKey}</div>
+      </div>
+      <div class="param-input">${inputHtml}</div>
+    </div>`;
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.toggle');
+  body.classList.toggle('collapsed');
+  toggle.classList.toggle('collapsed');
+}
+
+// ===== Value changes =====
+function setVal(fullKey, newVal) {
+  const meta = findMeta(fullKey);
+  if (!meta) return;
+  // Type coercion
+  if (meta.type === 'int') { newVal = parseInt(newVal); }
+  if (meta.type === 'float') { newVal = parseFloat(newVal); }
+  if (meta.type === 'bool') { newVal = !!newVal; }
+  // Validate
+  const errEl = document.getElementById('err_' + fullKey.replace(/\./g, '_'));
+  let errMsg = '';
+  if (meta.type === 'int' || meta.type === 'float') {
+    if (isNaN(newVal)) { errMsg = '请输入有效数字'; }
+    else if (meta.min !== undefined && newVal < meta.min) { errMsg = `不能小于 ${meta.min}`; }
+    else if (meta.max !== undefined && newVal > meta.max) { errMsg = `不能大于 ${meta.max}`; }
+  }
+  if (meta.type === 'time' && newVal && !/^\d{2}:\d{2}$/.test(newVal)) {
+    errMsg = '格式: HH:MM';
+  }
+  if (errEl) { errEl.textContent = errMsg; }
+  const inputEl = document.getElementById('input_' + fullKey.replace(/\./g, '_'));
+  if (inputEl) { inputEl.classList.toggle('error', !!errMsg); }
+  if (errMsg) return;
+  // Track changes
+  const origVal = getNestedValue(originalConfig, fullKey);
+  if (JSON.stringify(newVal) === JSON.stringify(origVal)) {
+    delete modified[fullKey];
+  } else {
+    modified[fullKey] = newVal;
+  }
+  updateSaveBtn();
+  updateStatusBar();
+  // Update toggle label
+  if (meta.type === 'bool') {
+    const label = document.getElementById('tlabel_' + fullKey.replace(/\./g, '_'));
+    if (label) label.textContent = newVal ? '启用' : '禁用';
+  }
+}
+
+function updateSaveBtn() {
+  document.getElementById('saveBtn').disabled = Object.keys(modified).length === 0;
+}
+
+function updateStatusBar() {
+  const count = Object.keys(modified).length;
+  document.getElementById('statusBar').textContent = count > 0
+    ? `已修改 ${count} 项参数`
+    : '就绪 - 无未保存修改';
+}
+
+function updateSubtitle() {
+  const ts = getNestedValue(config, '_last_modified') || '--';
+  document.getElementById('subtitle').textContent = `上次修改: ${ts} | 配置版本: ${getNestedValue(config, '_version') || '1.0'}`;
+}
+
+// ===== Save with diff =====
+function saveConfig() {
+  if (Object.keys(modified).length === 0) return;
+  // Build diff
+  let diffHtml = '';
+  const restartItems = [];
+  for (const [key, newVal] of Object.entries(modified)) {
+    const oldVal = getNestedValue(originalConfig, key);
+    const meta = findMeta(key);
+    const label = meta ? meta.label : key;
+    const format = (v) => meta?.type === 'bool' ? (v ? '启用' : '禁用') : String(v);
+    diffHtml += `<div class="diff-item"><span class="diff-key">${label}</span>: <span class="diff-old">${format(oldVal)}</span><span class="diff-arrow">→</span><span class="diff-new">${format(newVal)}</span></div>`;
+    if (meta?.restart) restartItems.push(label);
+  }
+  if (restartItems.length > 0) {
+    diffHtml += `<div class="restart-list">⚠️ 以下参数修改后需重启生效:<br>${restartItems.join('、')}</div>`;
+  }
+  document.getElementById('diffBody').innerHTML = diffHtml;
+  document.getElementById('diffModal').classList.add('show');
+}
+
+async function confirmSave() {
+  closeModal('diffModal');
+  // Build nested update object
+  const update = {};
+  for (const [key, val] of Object.entries(modified)) {
+    setNested(update, key, val);
+  }
+  try {
+    const res = await fetch(apiUrl('/api/config'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(update)
+    });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      toast('✅ ' + data.message, 'success');
+      modified = {};
+      // Reload config
+      const fresh = await fetch(apiUrl('/api/config')).then(r => r.json());
+      config = fresh;
+      originalConfig = JSON.parse(JSON.stringify(config));
+      renderCards();
+      updateSaveBtn();
+      updateStatusBar();
+      updateSubtitle();
+    } else {
+      toast('❌ ' + (data.errors ? data.errors.join('; ') : data.message), 'error');
+    }
+  } catch (e) {
+    toast('❌ 保存失败: ' + e.message, 'error');
+  }
+}
+
+function setNested(obj, key, val) {
+  const parts = key.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!cur[parts[i]]) cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length - 1]] = val;
+}
+
+// ===== Reset =====
+async function resetAll() {
+  if (!confirm('确定要将所有参数恢复为默认值？\n将从 settings.json.bak 恢复。此操作不可撤销。')) return;
+  try {
+    const res = await fetch(apiUrl('/api/config/restore'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename: 'settings.json.bak' })
+    });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      toast('✅ ' + data.message, 'success');
+      modified = {};
+      const fresh = await fetch(apiUrl('/api/config')).then(r => r.json());
+      config = fresh;
+      originalConfig = JSON.parse(JSON.stringify(config));
+      renderCards();
+      updateSaveBtn();
+      updateStatusBar();
+      updateSubtitle();
+    } else {
+      toast('❌ ' + data.message, 'error');
+    }
+  } catch (e) {
+    toast('❌ 重置失败: ' + e.message, 'error');
+  }
+}
+
+// ===== History =====
+async function showHistory() {
+  document.getElementById('historyModal').classList.add('show');
+  try {
+    const list = await fetch(apiUrl('/api/config/history')).then(r => r.json());
+    if (!list.length) {
+      document.getElementById('historyBody').innerHTML = '<p style="color:var(--text2)">暂无历史备份</p>';
+      return;
+    }
+    let html = '<table style="width:100%;font-size:13px;border-collapse:collapse">';
+    html += '<tr style="border-bottom:1px solid var(--border)"><th style="text-align:left;padding:6px">时间</th><th>大小</th><th>操作</th></tr>';
+    for (const item of list) {
+      const escFile = item.filename.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      html += `<tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:6px">${escFile.replace('settings_','').replace('.json','')}</td>
+        <td style="text-align:center">${(item.size/1024).toFixed(1)}KB</td>
+        <td style="text-align:center"><button class="btn" onclick="restore('${escFile}')">恢复</button></td>
+      </tr>`;
+    }
+    html += '</table>';
+    document.getElementById('historyBody').innerHTML = html;
+  } catch (e) {
+    document.getElementById('historyBody').innerHTML = '<p style="color:var(--red)">加载失败</p>';
+  }
+}
+
+async function restore(filename) {
+  if (!confirm(`确定恢复到 ${filename}?当前未保存的修改将丢失。`)) return;
+  try {
+    const res = await fetch(apiUrl('/api/config/restore'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename })
+    });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      toast('✅ ' + data.message, 'success');
+      closeModal('historyModal');
+      modified = {};
+      const fresh = await fetch(apiUrl('/api/config')).then(r => r.json());
+      config = fresh;
+      originalConfig = JSON.parse(JSON.stringify(config));
+      renderCards();
+      updateSaveBtn();
+      updateStatusBar();
+      updateSubtitle();
+    } else {
+      toast('❌ ' + data.message, 'error');
+    }
+  } catch (e) {
+    toast('❌ 恢复失败: ' + e.message, 'error');
+  }
+}
+
+// ===== Utils =====
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
+});
+
+init();
+</script>
+</body>
+</html>

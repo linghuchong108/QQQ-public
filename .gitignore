@@ -1,0 +1,63 @@
+# 环境变量
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.spec.bak
+
+# 日志
+*.log
+logs/
+stderr.log
+stdout.log
+
+# 运行时数据
+state.json
+longbridge_orders.json
+today.csv
+data/
+records/
+pa_state.json
+sentiment.json
+
+# 备份文件
+backups/
+config_backups/
+*.bak
+*.v530bak
+*.v531bak
+
+# OpenClaw 本地配置
+.openclaw/
+
+# 个人记忆文件
+memory/
+
+# 运行时报告
+reports/
+
+# 缓存数据
+option_chain_analytics/cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+*.key
+*.pem

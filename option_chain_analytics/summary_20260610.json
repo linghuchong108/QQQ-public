@@ -1,0 +1,520 @@
+{
+  "date": "2026-06-10",
+  "stocks_count": 10,
+  "market_sentiment": {
+    "avg_put_skew": 5.0058290612895835,
+    "skew_consistency": 0.9,
+    "avg_atm_iv": 0.4856487003214177,
+    "iv_dispersion": 0.2420319590635888,
+    "gamma_tendency": "多数放大",
+    "weighted_net_delta": 9.140016624527915,
+    "weighted_pcr_volume": 0.7217503148525346,
+    "summary": "市场整体偏防御，Skew普遍走高(9/10)，Delta偏多(+9.1%)，成交PCR偏低(0.72)，AMZN.US、GOOG.US、AVGO.US、GOOGL.US、AAPL.US、MU.US、AMD.US、NVDA.US、MSFT.US、TSLA.US出现异常活动，警惕日内加速行情，IV偏高(49%)。"
+  },
+  "stocks": [
+    {
+      "symbol": "NVDA",
+      "price": 208.19,
+      "support": {
+        "put_wall": 225.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 200.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 4.04,
+      "expected_day_move_pct": 1.9405350881406407,
+      "put_skew": 3.7041666666666693,
+      "atm_iv": 0.40057142857142863,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 190.0,
+          "detail": "PUT $190 Vol=19,875 (avg=3,928)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 192.5,
+          "detail": "PUT $192 Vol=20,488 (avg=3,928)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 195.0,
+          "detail": "PUT $195 Vol=72,334 (avg=3,928)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 197.5,
+          "detail": "PUT $198 Vol=79,353 (avg=3,928)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 200.0,
+          "detail": "CALL $200 Vol=14,224 (avg=3,928)",
+          "severity": "中"
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "price": 290.55,
+      "support": {
+        "put_wall": 310.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 280.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 3.99,
+      "expected_day_move_pct": 1.373257614868353,
+      "put_skew": 2.7690476190476154,
+      "atm_iv": 0.28875757575757577,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 280.0,
+          "detail": "PUT $280 Vol=13,622 (avg=2,840)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 282.5,
+          "detail": "PUT $282 Vol=19,086 (avg=2,840)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 285.0,
+          "detail": "PUT $285 Vol=33,074 (avg=2,840)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 287.5,
+          "detail": "PUT $288 Vol=54,588 (avg=2,840)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 290.0,
+          "detail": "CALL $290 Vol=26,087 (avg=2,840)",
+          "severity": "高"
+        }
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "price": 403.41,
+      "support": {
+        "put_wall": 420.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 400.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 5.84,
+      "expected_day_move_pct": 1.4476587095014997,
+      "put_skew": -0.08000000000000229,
+      "atm_iv": 0.3202564102564103,
+      "gamma": "稳定",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 390.0,
+          "detail": "PUT $390 Vol=4,278 (avg=728)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 392.5,
+          "detail": "PUT $392 Vol=2,925 (avg=728)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 395.0,
+          "detail": "PUT $395 Vol=6,412 (avg=728)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 397.5,
+          "detail": "PUT $398 Vol=14,030 (avg=728)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 400.0,
+          "detail": "PUT $400 Vol=12,670 (avg=728)",
+          "severity": "高"
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "price": 244.19,
+      "support": {
+        "put_wall": 250.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 220.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 3.8600000000000003,
+      "expected_day_move_pct": 1.580736311888284,
+      "put_skew": 2.0111111111111137,
+      "atm_iv": 0.3351538461538462,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 235.0,
+          "detail": "PUT $235 Vol=6,674 (avg=1,218)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 237.5,
+          "detail": "PUT $238 Vol=9,605 (avg=1,218)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 240.0,
+          "detail": "PUT $240 Vol=18,390 (avg=1,218)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 242.5,
+          "detail": "CALL $242 Vol=6,066 (avg=1,218)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 242.5,
+          "detail": "PUT $242 Vol=16,452 (avg=1,218)",
+          "severity": "高"
+        }
+      ]
+    },
+    {
+      "symbol": "MU",
+      "price": 935.89,
+      "support": {
+        "put_wall": 1000.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 400.0,
+        "call_wall_strength": "中"
+      },
+      "expected_day_move": 84.64,
+      "expected_day_move_pct": 9.04379788222975,
+      "put_skew": 12.719047619047608,
+      "atm_iv": 1.07225,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 550.0,
+          "detail": "PUT $550 Vol=2,658 (avg=620)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 650.0,
+          "detail": "PUT $650 Vol=2,189 (avg=620)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 700.0,
+          "detail": "PUT $700 Vol=10,999 (avg=620)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 750.0,
+          "detail": "PUT $750 Vol=5,045 (avg=620)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 770.0,
+          "detail": "PUT $770 Vol=2,568 (avg=620)",
+          "severity": "中"
+        }
+      ]
+    },
+    {
+      "symbol": "AMD",
+      "price": 475.505,
+      "support": {
+        "put_wall": 480.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 320.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 31.67,
+      "expected_day_move_pct": 6.6602874838329775,
+      "put_skew": 9.924999999999983,
+      "atm_iv": 0.790375,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 392.5,
+          "detail": "PUT $392 Vol=3,161 (avg=492)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 400.0,
+          "detail": "PUT $400 Vol=11,102 (avg=492)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 410.0,
+          "detail": "PUT $410 Vol=1,514 (avg=492)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 420.0,
+          "detail": "PUT $420 Vol=2,925 (avg=492)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 430.0,
+          "detail": "PUT $430 Vol=2,430 (avg=492)",
+          "severity": "中"
+        }
+      ]
+    },
+    {
+      "symbol": "GOOGL",
+      "price": 364.26,
+      "support": {
+        "put_wall": 360.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 340.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 5.37,
+      "expected_day_move_pct": 1.4742217097677484,
+      "put_skew": 2.0401515151515115,
+      "atm_iv": 0.2997948717948718,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 355.0,
+          "detail": "PUT $355 Vol=5,900 (avg=522)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 357.5,
+          "detail": "PUT $358 Vol=3,133 (avg=522)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 360.0,
+          "detail": "CALL $360 Vol=2,038 (avg=522)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 360.0,
+          "detail": "PUT $360 Vol=8,831 (avg=522)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 362.5,
+          "detail": "CALL $362 Vol=7,856 (avg=522)",
+          "severity": "高"
+        }
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "price": 396.68,
+      "support": {
+        "put_wall": 400.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 5.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 9.3,
+      "expected_day_move_pct": 2.344459009781184,
+      "put_skew": 2.0405263157894704,
+      "atm_iv": 0.510897435897436,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 370.0,
+          "detail": "PUT $370 Vol=13,106 (avg=2,367)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 372.5,
+          "detail": "PUT $372 Vol=8,284 (avg=2,367)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 375.0,
+          "detail": "PUT $375 Vol=17,077 (avg=2,367)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 377.5,
+          "detail": "PUT $378 Vol=12,026 (avg=2,367)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 380.0,
+          "detail": "PUT $380 Vol=41,452 (avg=2,367)",
+          "severity": "高"
+        }
+      ]
+    },
+    {
+      "symbol": "GOOG",
+      "price": 362.29,
+      "support": {
+        "put_wall": 375.0,
+        "put_wall_strength": "中"
+      },
+      "resistance": {
+        "call_wall": 340.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 10.1,
+      "expected_day_move_pct": 2.7878219106240856,
+      "put_skew": 0.6666666666666654,
+      "atm_iv": 0.3528,
+      "gamma": "放大",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 342.5,
+          "detail": "PUT $342 Vol=1,996 (avg=440)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 345.0,
+          "detail": "PUT $345 Vol=1,772 (avg=440)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 350.0,
+          "detail": "PUT $350 Vol=3,607 (avg=440)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 355.0,
+          "detail": "PUT $355 Vol=1,947 (avg=440)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 357.5,
+          "detail": "PUT $358 Vol=1,624 (avg=440)",
+          "severity": "中"
+        }
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "price": 392.16,
+      "support": {
+        "put_wall": 400.0,
+        "put_wall_strength": "弱"
+      },
+      "resistance": {
+        "call_wall": 360.0,
+        "call_wall_strength": "弱"
+      },
+      "expected_day_move": 10.0,
+      "expected_day_move_pct": 2.5499796001631982,
+      "put_skew": 14.2625730994152,
+      "atm_iv": 0.48563043478260864,
+      "gamma": "稳定",
+      "unusual_contracts": [
+        {
+          "type": "volume_spike",
+          "strike": 330.0,
+          "detail": "PUT $330 Vol=9,092 (avg=261)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 340.0,
+          "detail": "PUT $340 Vol=1,368 (avg=261)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 350.0,
+          "detail": "PUT $350 Vol=6,356 (avg=261)",
+          "severity": "高"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 360.0,
+          "detail": "PUT $360 Vol=1,125 (avg=261)",
+          "severity": "中"
+        },
+        {
+          "type": "volume_spike",
+          "strike": 365.0,
+          "detail": "PUT $365 Vol=2,081 (avg=261)",
+          "severity": "高"
+        }
+      ]
+    }
+  ],
+  "anomalies": [],
+  "qqq": null,
+  "sentiment_diagnosis": {
+    "consistency_risk": "高度一致",
+    "iv_skew_divergence": "方向明确恐慌",
+    "diagnosis_summary": "高IV(49%)配合极端Skew(+5.0%)，市场明确看跌；NVDA.US Call端和Put端同时出现巨量异动，多空激烈对峙，预示大幅波动即将到来。",
+    "contradictions": 13,
+    "speculative_signals": 0
+  },
+  "anomaly_summary": {
+    "count": 9,
+    "high_severity": 0,
+    "summary": "异常活动均为常规波动。"
+  }
+}

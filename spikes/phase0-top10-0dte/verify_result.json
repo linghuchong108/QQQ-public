@@ -1,0 +1,92 @@
+[
+  {
+    "symbol": "NVDA",
+    "elapsed_s": 3.14,
+    "strikes": 35,
+    "contracts": 70,
+    "delta_ok_pct": 100.0,
+    "gamma_ok_pct": 90.0,
+    "iv_ok_pct": 100.0
+  },
+  {
+    "symbol": "AAPL",
+    "elapsed_s": 2.26,
+    "strikes": 37,
+    "contracts": 74,
+    "delta_ok_pct": 100.0,
+    "gamma_ok_pct": 97.3,
+    "iv_ok_pct": 100.0
+  },
+  {
+    "symbol": "MU",
+    "elapsed_s": 1.82,
+    "strikes": 28,
+    "contracts": 56,
+    "delta_ok_pct": 100.0,
+    "gamma_ok_pct": 100.0,
+    "iv_ok_pct": 100.0
+  },
+  {
+    "symbol": "MSFT",
+    "elapsed_s": 2.02,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 98.8,
+    "gamma_ok_pct": 90.0,
+    "iv_ok_pct": 98.8
+  },
+  {
+    "symbol": "AMZN",
+    "elapsed_s": 2.2,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 97.5,
+    "gamma_ok_pct": 92.5,
+    "iv_ok_pct": 97.5
+  },
+  {
+    "symbol": "AMD",
+    "elapsed_s": 2.31,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 100.0,
+    "gamma_ok_pct": 100.0,
+    "iv_ok_pct": 100.0
+  },
+  {
+    "symbol": "GOOGL",
+    "elapsed_s": 2.08,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 75.0,
+    "gamma_ok_pct": 72.5,
+    "iv_ok_pct": 75.0
+  },
+  {
+    "symbol": "TSLA",
+    "elapsed_s": 1.86,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 0.0,
+    "gamma_ok_pct": 0.0,
+    "iv_ok_pct": 0.0
+  },
+  {
+    "symbol": "META",
+    "elapsed_s": 1.87,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 0.0,
+    "gamma_ok_pct": 0.0,
+    "iv_ok_pct": 0.0
+  },
+  {
+    "symbol": "GOOG",
+    "elapsed_s": 1.89,
+    "strikes": 40,
+    "contracts": 80,
+    "delta_ok_pct": 0.0,
+    "gamma_ok_pct": 0.0,
+    "iv_ok_pct": 0.0
+  }
+]

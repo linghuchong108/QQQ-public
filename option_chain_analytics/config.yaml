@@ -1,0 +1,30 @@
+symbols: [NVDA, AAPL, MSFT, AMZN, MU, AMD, GOOGL, TSLA, GOOG, AVGO]
+expiry_range_days: 14
+delta_filter:
+  min: 0.05
+  max: 0.50
+
+anomaly:
+  volume_spike_ratio: 3.0
+  oi_change_pct: 0.5
+  spread_warning_pct: 0.30
+
+skew_thresholds:
+  extreme_greed: -0.03
+  greed: 0.0
+  fear: 0.03
+
+gamma_state:
+  net_positive: "稳定"
+  net_negative: "放大"
+
+composite_decay_factor: 0.9
+
+risk_free_rate: 0.05
+
+feishu:
+  open_id: "ou_...."
+
+schedule:
+  time: "09:00"
+  timezone: "US/Eastern"
