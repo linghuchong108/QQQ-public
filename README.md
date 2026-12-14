@@ -1,126 +1,92 @@
+# QQQ — Options Quantitative Research and Trading System
 
+QQQ is a Python-based project for researching, analyzing, and experimenting with options-market workflows. The repository brings together options data analysis, rule-based research and signal logic, backtesting utilities, risk-oriented components, and supporting automation and documentation.
 
- QQQ 零日到期期权全自动交易系统
+The project is intended for technical exploration and research. Its modules and integrations may have different levels of maturity, test coverage, and operational readiness. Review the relevant source code and configuration before using any component.
 
-## 功能特性
+## Project areas
 
-- **双路径突破策略**：经典模式 + 加速模式，自动适应不同市场节奏
-- **实时行情订阅**：通过 Longbridge API WebSocket 订阅 QQQ 1 分钟 K 线
-- **自动期权交易**：信号触发后自动选择合约、下单、止盈止损
-- **动态止盈**：盈利 100% 平半仓，剩余追踪最高点回撤 30% 全平
-- **分阶段超时退出**：持仓时间越长，止损越紧，避免深度套牢
-- **VIX 波动率过滤**：根据 VIX 水平动态调整仓位和策略
-- **飞书通知**：开仓/平仓/异常实时推送
-- **看门狗崩溃恢复**：进程异常退出后自动重启
+Depending on the module and configured data provider, the codebase includes work related to:
 
-## 界面
+- Market-data and options-chain integration.
+- Options analytics and research workflows.
+- Rule-based strategy and signal components.
+- Backtesting and performance analysis utilities.
+- Risk-control and trading-operation support.
+- Web, automation, and agent-oriented tooling.
 
-- **桌面控制面板**（Tkinter）：系统托盘常驻，实时监控
-- **Web 仪表盘**：浏览器访问，支持手机查看
-- **控制面板**：在线调整交易参数，无需重启
+These descriptions are an overview, not a claim that every integration is production-ready or available without configuration.
 
-## 快速开始
+## Getting started
 
-### 1. 安装依赖
+### Requirements
 
-```bash
-pip install -r requirements.txt
-```
+- Python version compatible with the dependencies declared by this repository.
+- Git.
+- Provider credentials only for integrations that require authenticated market data or brokerage access.
 
-### 2. 配置环境变量
+### Installation
 
-复制 `.env.example` 为 `.env`，填入你的 Longbridge API 密钥：
+Clone the repository and create an isolated Python environment:
 
 ```bash
-cp .env.example .env
+git clone https://github.com/linghuchong108/QQQ-public.git
+cd QQQ-public
+
+python -m venv .venv
 ```
 
-编辑 `.env`：
-
-```
-LONGPORT_APP_KEY=你的AppKey
-LONGPORT_APP_SECRET=你的AppSecret
-LONGPORT_ACCESS_TOKEN=你的AccessToken
-```
-
-获取密钥：https://open.longportapp.com/
-
-### 3. 配置交易参数
-
-编辑 `settings.json` 调整信号过滤、风险管理、交易时间等参数。
-
-### 4. 启动系统
+Activate the environment:
 
 ```bash
-# 桌面版（推荐，含系统托盘）
-python main_app.py
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-# 或使用启动脚本
-start.bat
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-启动后浏览器访问 `http://localhost:8080` 查看 Web 仪表盘。
+Install dependencies if a `requirements.txt` is present:
 
-## 项目结构
-
-```
-├── main_app.py          # 主入口（Tkinter GUI + 系统托盘）
-├── live_trader.py       # 核心交易引擎 v6.2
-├── trader_web.py        # Web 仪表盘
-├── dashboard_web.py     # 轻量 Web 仪表盘（无依赖）
-├── dashboard_tk.py      # Tkinter 桌面仪表盘
-├── config_manager.py    # 配置管理器
-├── settings_gui.py      # 设置界面
-├── update_gist.py       # 交易记录同步到 GitHub Gist
-├── watchdog.py          # 看门狗（崩溃自动重启）
-├── backtest_v6.py       # 回测引擎（Black-Scholes 定价）
-├── settings.json        # 交易参数配置
-├── requirements.txt     # Python 依赖
-└── .env.example         # 环境变量模板
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## 策略逻辑
+Some modules may require additional provider-specific configuration. Review their documentation and configuration examples before running them.
 
-### 信号检测
+## Configuration and secrets
 
-在 1 分钟 K 线上检测突破信号：
+- Never commit API keys, brokerage credentials, passwords, access tokens, account identifiers, or private data.
+- Keep local secrets outside version control. Use environment variables or a secrets manager.
+- If the repository provides a sanitized example configuration, copy it to a local, ignored file and fill in your own values.
+- Use paper trading or a sandbox environment while validating integrations.
+- Grant API credentials only the permissions required for the task.
 
-- **经典路径**：价格突破 N 周期高低点 + 放量确认
-- **加速路径**：价格斜率突变检测，响应更敏捷
+If a credential is exposed, revoke or rotate it immediately; deleting it from the latest commit is not sufficient. See [SECURITY.md](SECURITY.md).
 
-### 过滤条件
+## Tests and validation
 
-- RSI 超买/超卖过滤
-- SMA20/SMA50 趋势过滤
-- 跳空幅度过滤
-- 成交量确认
+Where the repository's test suite is configured, install its development dependencies and run:
 
-### 风控
+```bash
+python -m pytest
+```
 
-- 单笔止损：25%
-- 每日亏损上限：25%（熔断）
-- 动态止盈：100% 平半仓 + 追踪止盈
-- 分阶段超时：5/10/15 根 K 线逐步收紧
+If `pytest` or a test suite is not configured in your checkout, consult the project files and module documentation for the checks available. Report the exact commands and results when submitting changes. A successful syntax or unit-test run does not by itself establish that a live trading workflow is safe.
 
-## 注意事项
+## Contributing
 
-- 本系统仅供学习和研究，不构成投资建议
-- 期权交易风险极高，可能损失全部本金
-- 建议先用模拟账户充分测试
-- 实盘使用前请仔细检查所有参数配置
-- 系统依赖 Longbridge API，确保网络稳定
+Bug reports, documentation improvements, tests, and focused code contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-## 技术栈
+## Risk disclosure
 
-| 组件 | 技术 |
-|------|------|
-| 交易引擎 | Python, NumPy, SciPy |
-| 桌面 GUI | Tkinter, pystray |
-| Web 服务 | Python http.server / Flask |
-| API 通信 | Longbridge OpenAPI (WebSocket + REST) |
-| 通知 | 飞书 Webhook |
-| 打包 | PyInstaller |
+Options trading and automated trading involve substantial risk, including the possible loss of some or all invested capital. Options can be complex and may not be suitable for every investor.
+
+Backtests and historical analyses rely on assumptions and historical data. They do not guarantee future results and may not reflect liquidity, slippage, fees, execution delays, market impact, data errors, or changing market conditions.
+
+This repository is software for research and technical experimentation. It is not a broker, investment adviser, or recommendation to buy or sell any security or derivative. Nothing in this repository constitutes financial, investment, tax, or legal advice. You are responsible for independently validating data, code, provider terms, regulatory obligations, account permissions, and risk limits before any use, especially before enabling live order execution.
 
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).
